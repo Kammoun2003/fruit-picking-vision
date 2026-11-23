@@ -48,13 +48,13 @@ The order is fixed in [configs/classes.txt](configs/classes.txt) and must never 
 | Detector `fruit01` | ✅ mAP50 0.984 / mAP50-95 0.876 on an unseen session, all 5 classes ([run log](experiments/README.md), [training](docs/training.md)) |
 | Detector module for the robot side | ✅ [detector/](detector/) (Python objects, original-image pixels, ~13 ms per image, live view) |
 | Detector running on the robot (Jetson AGX Orin GPU) | ✅ in a separate environment, see [detector/README.md](detector/README.md#running-on-the-robot-jetson-agx-orin) |
-| Pixel → robot World coordinates (depth + calibration) | 🟡 [detector/fruit_localizer.py](detector/fruit_localizer.py), checked on the robot without the arm (flat table within 0.3 mm, repeatable within 1–2 mm); reference-point check with the arm pending ([robot/refpoint_check.py](robot/refpoint_check.py)) |
-| Fruit robot server (`/action` methods, grasp at World XYZ, places, automatic mode) | 🟡 [robot/](robot/), full chain from the voice page tested on the robot in dry-run; robot-side motion module and measured poses pending |
-| Grasping and task integration on the robot | ⬜ |
+| Pixel → robot World coordinates (depth + calibration) | ✅ [detector/fruit_localizer.py](detector/fruit_localizer.py): flat table within 0.3 mm, repeatable within 1–2 mm; against the real arm 0.4–0.7 cm (colleague's check) |
+| Fruit robot server (`/action` methods, grasp at World XYZ, places, automatic mode) | ✅ [robot/](robot/), 20 tests; runs on the robot with the robot-side motion module |
+| Real grasping and sorting on the robot | 🟡 apples and peppers grasped and placed in their boxes, "sort the peppers" from the voice page works; banana grasp and the back-right area still need tuning ([findings](robot/README.md#on-the-real-robot-2026-11-20-to-11-23)) |
 | Voice command spec (sort, pick, remove, count) | ✅ [docs/voice_commands.md](docs/voice_commands.md) |
 | Intent test set (60 sentences, EN + ZH) | ✅ [tests/intent_test_set.csv](tests/intent_test_set.csv) |
 | LLM prompt + validation for the new commands | ✅ [voice/](voice/) (offline self-test passes) |
-| Command → robot actions (`/action` steps, checked replies, STOP) | ✅ [voice/robot_bridge.py](voice/robot_bridge.py), 17 tests against a mock robot; works with the fruit server on the robot |
+| Command → robot actions (`/action` steps, checked replies, STOP) | ✅ [voice/robot_bridge.py](voice/robot_bridge.py), 20 tests against a mock robot; works with the fruit server on the robot |
 | Intent accuracy | ✅ 31/31 on an unseen hold-out set, 0 unsafe; mini model as accurate as pro and ~2× faster, but replies in the wrong language, now corrected by a language guard ([run log](experiments/README.md)) |
 
 ## Repository layout

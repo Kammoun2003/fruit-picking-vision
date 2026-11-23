@@ -1,9 +1,9 @@
 {
-  "_note": "Destination names sent as `to` in move_object_to; they must match the robot's recorded places. null = not set up yet (the command is refused with a clear message). waste_bin comes back once it is re-recorded.",
-  "banana": null,
-  "pepper": "box_2",
-  "potato": null,
-  "apple": "box_1",
-  "battery": null,
-  "hand_over": null
+  "_note": "Destination names sent as `to` in move_object_to; they must match the robot's recorded places. null = not set up yet (the command is refused with a clear message).",
+  "banana": "box_2",
+  "pepper": "box_1",
+  "potato": "box_1",
+  "apple": "box_2",
+  "battery": "waste_bin",
+  "hand_over": "hand_over"
 }
