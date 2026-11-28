@@ -1,8 +1,8 @@
 {
-  "_note": "World frame, metres. Work area = the table: z keeps fruit on the table (top surface about -0.30) and ignores fruit already in a box (about -0.38). Places are the motion module's recorded positions. Mapping as used on the robot on 2026-11-23: potato and pepper to box_1, banana and apple to box_2, battery to waste_bin. Heights, grasp gestures and positions belong to the motion module (fruit_motion.py).",
+  "_note": "World frame, metres. Work area = the table: z keeps fruit on the table (top surface about -0.30) and ignores fruit already in a box (about -0.38). Places are the motion module's recorded positions. x/y = the area the motion module was taught (within 22 cm of its reference grasps, away from the back-right wrist singularity), measured 2026-11-26. Mapping: potato and pepper to box_1, banana and apple to box_2, battery to waste_bin. Heights, grasp gestures and positions belong to the motion module (fruit_motion.py).",
   "workspace": {
-    "x": [-0.25, 0.22],
-    "y": [-0.60, -0.27],
+    "x": [-0.12, 0.16],
+    "y": [-0.46, -0.27],
     "z": [-0.36, -0.25]
   },
   "places": ["box_1", "box_2", "waste_bin", "hand_over"],

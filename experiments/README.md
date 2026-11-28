@@ -160,7 +160,7 @@ Axis directions on the table, useful for grasp planning: +X towards the image's 
 
 - **Not yet tested at that point:** real arm motion, the microphone on the robot, the speed of a full sorting run (real motion: next section).
 
-## Real grasping on the robot (2026-11-20 to 11-23)
+## Real grasping on the robot (2026-11-20 to 11-26)
 
 Same chain, now with the robot-side motion module (a colleague's `fruit_motion.py`: grasp from the side at about 50°, three measured reference grasps, a taught hand gesture per class, recorded joint positions for the places), speed 5 % then 10 %, supervisor approval and the hardware emergency stop at hand.
 
@@ -173,16 +173,18 @@ Same chain, now with the robot-side motion module (a colleague's `fruit_motion.p
 | Voice page: "sort the peppers", other fruits on the table | peppers in the middle of the table sorted into their box; other fruits left in place |
 | Questions and refusals (count, a class without a destination) | correct answers, refusals before any motion |
 
-Problems met and how they were handled (details in [robot/README.md](../robot/README.md#on-the-real-robot-2026-11-20-to-11-23)):
+Problems met and how they were handled (details in [robot/README.md](../robot/README.md#on-the-real-robot-2026-11-20-to-11-26)):
 
 - **Wrong arm configuration:** with a pose-only joint move the controller reached the approach point with the wrist turned (129° from the measured grasp). Fixed by computing the approach joints with inverse kinematics from the nearest measured grasp and moving there in joint space.
 - **The SDK's kinematics library vs the controller:** forward kinematics of the measured joints gave the measured poses shifted by a constant (+4.2 cm in x and z) for all three references (spread 0.07 mm). The shift is measured at every connection and applied; the library then reproduces the measured grasps within 2°.
 - **Same configuration:** checked by continuity (hand moved in 40 steps, largest joint step about 2°, limit 5°) instead of a fixed distance to the reference, which wrongly refused fruit 12 cm from a reference.
 - **Wrist singularity:** the back-right reference grasp has joint 5 ≈ 7°; a pepper there made a joint jump 12° in one step and was refused before moving. A new reference grasp for that area is needed.
 - **Lighting:** one session detected nothing until the room lighting was restored (the training images have little lighting variation).
-- **Banana:** the controller refused the straight move to the banana (`CONTROLLER_DATA_RETURN_FALSE`); not solved.
+- **Banana:** the controller refused the straight move to the banana (`CONTROLLER_DATA_RETURN_FALSE`); the colleague re-tuned the banana grasp, and bananas were then sorted.
+- **Hand-over:** "give me an apple" grasped the apple, then failed with "place not recorded": the `hand_over` position was recorded but missing from the motion module's place list. Added to the list.
+- **Automatic mode stopped early:** a battery 23 cm from the nearest reference grasp (limit 22 cm) was refused, and automatic mode stops at a failed grasp. The server's work area was reduced to the taught area (x −0.12…0.16, y −0.46…−0.27 m), so such objects are skipped instead.
 
-**To add:** success rate over a series of picks and the time per fruit.
+Final test (2026-11-26), all classes on the table, automatic mode: battery to the waste bin, pepper to `box_1`, apple and banana to `box_2`, about 20 s per fruit (grasp start to drop). A potato and a pepper just outside the reduced work area were left on the table, as designed. Not measured: a counted success rate over a long series, the microphone on the robot, and a final detector test on a new session (S7).
 
 ## Entry template
 

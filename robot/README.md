@@ -51,7 +51,7 @@ Only `True` counts as success; `False`, any other value or an exception is repor
 | `places` | the place names `move_object_to` accepts (same names as in [voice/robot_places.json](../voice/robot_places.json)) |
 | `class_places` | which place each class goes to in automatic mode; a class without a place is left alone |
 
-Values used on the robot (2026-11-23): work area x −0.25…0.22, y −0.60…−0.27, z −0.36…−0.25 m. The top of a fruit on the table is at about −0.30 m and a fruit already in a box at about −0.38 m, so the z range keeps sorted fruit from being picked again. Places: potato and pepper to `box_1`, banana and apple to `box_2`, battery to `waste_bin`; `hand_over` for "give me …". The limits stay provisional until the arm's reach is measured.
+Values used on the robot (2026-11-26): work area x −0.12…0.16, y −0.46…−0.27, z −0.36…−0.25 m. The x/y range is the area the motion module was taught (within 22 cm of its three reference grasps, away from the back-right one near a wrist singularity); more reference grasps would allow a larger area. The top of a fruit on the table is at about −0.30 m and a fruit already in a box at about −0.38 m, so the z range keeps sorted fruit from being picked again. Places: potato and pepper to `box_1`, banana and apple to `box_2`, battery to `waste_bin`; `hand_over` for "give me …". Objects outside the work area are skipped in automatic mode; a single command answers code 3.
 
 ## Running
 
@@ -71,9 +71,9 @@ python fruit_server.py --calibration <calibration_result.json> --serial <serial>
 
 The module's folder is added to the import path, so its own helpers (position manager, connection adapter) are found. Use it only after the reference-point check of the World coordinates, the measured grasp orientation and heights, and a dry-run of the same command. The software stop finishes the current motion; the hardware emergency stop stays at hand.
 
-## On the real robot (2026-11-20 to 11-23)
+## On the real robot (2026-11-20 to 11-26)
 
-The motion module (`fruit_motion.py`, a colleague's work, not in this repository) grasps from the side at about 50°, using three measured reference grasps, a taught hand gesture per class, and recorded joint positions for the places. It runs in three modes: `hover` (stop 10 cm before the fruit), `grasp` (grasp, lift, put back) and `full` (grasp and return for `place_at`). Tested in that order: apples and peppers were grasped and placed in their boxes, and "sort the peppers" from the voice page sorted several peppers with other fruits on the table.
+The motion module (`fruit_motion.py`, a colleague's work, not in this repository) grasps from the side at about 50°, using three measured reference grasps, a taught hand gesture per class, and recorded joint positions for the places. It runs in three modes: `hover` (stop 10 cm before the fruit), `grasp` (grasp, lift, put back) and `full` (grasp and return for `place_at`). Tested in that order: apples, peppers, bananas and a battery were grasped and placed (about 20 s per fruit), "sort the peppers" from the voice page sorted several peppers with other fruits on the table, and automatic mode sorted a mixed table.
 
 Findings while bringing it up:
 
@@ -84,7 +84,9 @@ Findings while bringing it up:
 | "70° from the reference" refused fruit far from a reference | a far fruit legitimately turns the joints a lot | "same configuration" checked by continuity: the hand moved in 40 steps from the measured grasp, no joint step above 5° (measured: about 2°) |
 | Back-right fruit refused (a joint jumping 12° in one step) | that reference grasp has the wrist near a singularity (joint 5 ≈ 7°) | refused before moving; a new reference grasp with joint 5 farther from 0° is needed for that area |
 | No fruit detected | different room lighting | lighting restored; the training data has little lighting variation |
-| The controller refused a straight move to a banana (`CONTROLLER_DATA_RETURN_FALSE`) | its own straight-line planner rejected that path | not solved yet; banana grasping needs tuning |
+| The controller refused a straight move to a banana (`CONTROLLER_DATA_RETURN_FALSE`) | its own straight-line planner rejected that path | banana grasp re-tuned by the colleague; bananas then sorted |
+| "Give me an apple" failed after the grasp ("place not recorded") | the `hand_over` position was recorded but missing from the motion module's place list | added to the list |
+| Automatic mode stopped at a battery 23 cm from the nearest reference grasp | the server's work area was larger than the area the arm was taught (22 cm around three reference grasps) | work area reduced to the taught area, x −0.12…0.16, y −0.46…−0.27 m: such objects are now skipped |
 
 Every check stops the arm before moving when it fails; none of these problems moved the arm to a wrong place.
 

@@ -50,7 +50,7 @@ The order is fixed in [configs/classes.txt](configs/classes.txt) and must never 
 | Detector running on the robot (Jetson AGX Orin GPU) | ✅ in a separate environment, see [detector/README.md](detector/README.md#running-on-the-robot-jetson-agx-orin) |
 | Pixel → robot World coordinates (depth + calibration) | ✅ [detector/fruit_localizer.py](detector/fruit_localizer.py): flat table within 0.3 mm, repeatable within 1–2 mm; against the real arm 0.4–0.7 cm (colleague's check) |
 | Fruit robot server (`/action` methods, grasp at World XYZ, places, automatic mode) | ✅ [robot/](robot/), 20 tests; runs on the robot with the robot-side motion module |
-| Real grasping and sorting on the robot | 🟡 apples and peppers grasped and placed in their boxes, "sort the peppers" from the voice page works; banana grasp and the back-right area still need tuning ([findings](robot/README.md#on-the-real-robot-2026-11-20-to-11-23)) |
+| Real grasping and sorting on the robot | ✅ apples, peppers, bananas and a battery grasped and sorted, by command from the voice page and in automatic mode, about 20 s per fruit; reach limited to the taught part of the table ([findings](robot/README.md#on-the-real-robot-2026-11-20-to-11-26)) |
 | Voice command spec (sort, pick, remove, count) | ✅ [docs/voice_commands.md](docs/voice_commands.md) |
 | Intent test set (60 sentences, EN + ZH) | ✅ [tests/intent_test_set.csv](tests/intent_test_set.csv) |
 | LLM prompt + validation for the new commands | ✅ [voice/](voice/) (offline self-test passes) |

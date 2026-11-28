@@ -33,9 +33,9 @@ def fruit(name, conf, xyz):
     return {'class_name': name, 'confidence': conf, 'xyz_world': list(xyz)}
 
 
-# Positions measured on the real table (2026-11-16), plus a battery and a banana outside the work area.
-TABLE = [fruit('apple', 0.96, (-0.0748, -0.3793, -0.3055)), fruit('apple', 0.95, (0.0873, -0.5364, -0.3058)),
-         fruit('pepper', 0.96, (-0.2041, -0.5448, -0.2935)), fruit('pepper', 0.95, (0.103, -0.3509, -0.2859)),
+# Positions measured on the real table (2026-11-16 and 11-26), plus a battery and a banana outside the work area.
+TABLE = [fruit('apple', 0.96, (-0.0748, -0.3793, -0.3055)), fruit('apple', 0.95, (0.1303, -0.2869, -0.3027)),
+         fruit('pepper', 0.96, (0.076, -0.305, -0.307)), fruit('pepper', 0.95, (0.103, -0.3509, -0.2859)),
          fruit('battery', 0.94, (0.0, -0.45, -0.29)), fruit('banana', 0.50, (0.50, -0.40, -0.30))]
 IN_BOX = fruit('apple', 0.99, (0.05, -0.45, -0.38))  # already sorted: below the table's work area
 
@@ -160,7 +160,7 @@ class RealConfigTest(unittest.TestCase):
     def test_real_config_ignores_fruit_in_a_box(self):
         robot = FruitRobot(FakeVision(TABLE + [IN_BOX]), DryRunMotion(verbose=False), copy.deepcopy(REAL_CONFIG))
         self.assertEqual([f['xyz_world'][2] for f in robot.table_objects() if f['class_name'] == 'apple'],
-                         [-0.3055, -0.3058])
+                         [-0.3055, -0.3027])
 
 
 class ModuleMotionTest(unittest.TestCase):
